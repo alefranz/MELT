@@ -50,9 +50,7 @@ failures easier to diagnose:
      `netstandard2.0`-compatible runtimes that can use `Microsoft.Extensions.*`
      10.0.0+, though only .NET 10 and .NET 11 are supported and CI-tested.)
    - Update direct `Microsoft.Extensions.*` package references in the test
-     project to `10.0.0` or later. A project that separately references
-     `Microsoft.Extensions.Logging.Abstractions` should also reference a
-     matching or newer `Microsoft.Extensions.Logging` package.
+     project to `10.0.0` or later.
    - If using `MELT.Serilog` or `MELT.Serilog.AspNetCore`, update `Serilog` to
      `4.2.0` or later and `Serilog.Extensions.Logging` to `10.0.0` or later.
    - If using `MELT.Serilog.AspNetCore`, rename any calls from
