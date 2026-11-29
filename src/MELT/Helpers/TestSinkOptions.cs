@@ -44,6 +44,7 @@ namespace MELT
 
         /// <summary>
         /// Filters captured log entries to those at or above the specified minimum log level.
+        /// Configure the <see cref="ILoggingBuilder"/> to control <see cref="ILogger.IsEnabled(LogLevel)"/>.
         /// </summary>
         /// <param name="level">The minimum <see cref="LogLevel"/> to capture.</param>
         /// <returns>The current <see cref="TestLoggerOptions"/> instance for chaining.</returns>

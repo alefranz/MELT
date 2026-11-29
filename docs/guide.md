@@ -37,6 +37,33 @@ v2](MIGRATION-v2.md).
 
 ## Assertions
 
+### Filter captured log entries
+
+`TestLoggerOptions.FilterByMinimumLevel(...)` controls which log entries the test
+sink captures. With the default factory configuration, the logger still reports
+`Information` as enabled when the sink captures entries at `Warning` and above.
+
+```csharp
+using var loggerFactory = TestLoggerFactory.Create(options =>
+    options.FilterByMinimumLevel(LogLevel.Warning));
+var logger = loggerFactory.CreateLogger("Sample");
+
+Assert.True(logger.IsEnabled(LogLevel.Information));
+logger.LogInformation("An information message");
+Assert.Empty(loggerFactory.Sink.LogEntries);
+```
+
+To exercise code paths guarded by `ILogger.IsEnabled`, configure the minimum
+level through `ILoggingBuilder`. This factory disables levels below `Error`.
+
+```csharp
+using var loggerFactory = TestLoggerFactory.Create(builder =>
+    builder.SetMinimumLevel(LogLevel.Error));
+var logger = loggerFactory.CreateLogger("Sample");
+
+Assert.False(logger.IsEnabled(LogLevel.Information));
+```
+
 ### Assert log entries
 
 The logger factory exposes a property `Sink` to access the sink that collects the logs. The sink exposes a property `LogEntries` that enumerates all the captured logs.
