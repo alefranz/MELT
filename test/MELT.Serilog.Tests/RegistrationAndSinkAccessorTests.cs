@@ -39,6 +39,27 @@ namespace MELT.Serilog.Tests
                 clearThroughSerilogSink: false);
 
         [Fact]
+        public void GenericHost_AddSerilogTest_ShouldCaptureLogsFromServicesResolvedFromDI()
+        {
+            var builder = Host.CreateApplicationBuilder();
+            builder.Logging.ClearProviders();
+            builder.Logging.AddSerilogTest(options => options.FilterByTypeName<GenericHostWorker>());
+            builder.Services.AddSerilog(
+                (_, configuration) => configuration.Enrich.FromLogContext(),
+                preserveStaticLogger: true,
+                writeToProviders: true);
+            builder.Services.AddTransient<GenericHostWorker>();
+
+            using var host = builder.Build();
+            host.Services.GetRequiredService<GenericHostWorker>().Run();
+
+            var sink = host.Services.GetRequiredService<ISerilogTestLoggerSink>();
+            var entry = Assert.Single(sink.LogEntries);
+            Assert.Equal(typeof(GenericHostWorker).FullName, entry.LoggerName);
+            Assert.Equal("Work started", entry.Message);
+        }
+
+        [Fact]
         public async Task TryGetTestLoggerSink_And_TryGetSerilogTestLoggerSink_ShouldNotBeAmbiguous()
         {
             // Arrange & Act - neither registered
@@ -183,5 +204,10 @@ namespace MELT.Serilog.Tests
                 builder.UseContentRoot(AppContext.BaseDirectory);
             }
         }
+    }
+
+    internal sealed class GenericHostWorker(ILogger<GenericHostWorker> logger)
+    {
+        public void Run() => logger.LogInformation("Work started");
     }
 }

@@ -288,6 +288,62 @@ If you are using [Serilog.Extensions.Logging](https://github.com/serilog/serilog
 
 Follow the main `UseTestLogging` / `AddTest` instructions: using Serilog as a logging provider does not alter MELT's behaviour and does not require `MELT.Serilog`.
 
+## Testing Serilog with the .NET Generic Host
+
+To test a service in a .NET Generic Host that uses Serilog through
+`Serilog.Extensions.Hosting`, add these packages to your xUnit test project.
+
+```xml
+<PackageReference Include="MELT.Serilog" Version="2.0.1" />
+<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+<PackageReference Include="Serilog.Extensions.Hosting" Version="10.0.0" />
+```
+
+Register MELT's test provider with `AddSerilogTest`. The `writeToProviders: true`
+option forwards Serilog events to MELT, and `preserveStaticLogger: true` keeps
+the logger configured here local to the host. Resolve the service and
+`ISerilogTestLoggerSink` from the host's dependency injection container.
+
+```csharp
+using MELT;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Serilog;
+using Xunit;
+
+public class GenericHostLoggingTests
+{
+    [Fact]
+    public void CapturesLogsFromWorker()
+    {
+        var builder = Host.CreateApplicationBuilder();
+        builder.Logging.ClearProviders();
+        builder.Logging.AddSerilogTest(options => options.FilterByTypeName<Worker>());
+        builder.Services.AddSerilog(
+            (_, configuration) => configuration.Enrich.FromLogContext(),
+            preserveStaticLogger: true,
+            writeToProviders: true);
+        builder.Services.AddTransient<Worker>();
+
+        using var host = builder.Build();
+        host.Services.GetRequiredService<Worker>().Run();
+
+        var sink = host.Services.GetRequiredService<ISerilogTestLoggerSink>();
+        var entry = Assert.Single(sink.LogEntries);
+        Assert.Equal(typeof(Worker).FullName, entry.LoggerName);
+        Assert.Equal("Work started", entry.Message);
+    }
+}
+
+// Define Worker at namespace scope so its ILogger<T> category matches
+// FilterByTypeName<T>().
+public sealed class Worker(ILogger<Worker> logger)
+{
+    public void Run() => logger.LogInformation("Work started");
+}
+```
+
 ## Serilog compatibility using Serilog.AspNetCore
 
 [Serilog.AspNetCore](https://github.com/serilog/serilog-aspnetcore) replaces the logger factory and has opinionated behaviour, so it requires a different setup.
