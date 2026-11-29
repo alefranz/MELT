@@ -9,6 +9,26 @@ theme:
   name: material
   logo: assets/logo_large.png
   favicon: assets/logo_large.png
+  palette:
+    # Follow the user's browser or operating system appearance by default.
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+
+    # Allow users to override the system preference with light mode.
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    # Allow users to override the system preference with dark mode.
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system preference
 
 nav:
   - Home: index.md
