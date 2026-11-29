@@ -33,6 +33,9 @@ $consumers = @(
             'MELT.AspNetCore' = 'lib/net10.0/MELT.AspNetCore.dll'
             'MELT.Serilog.AspNetCore' = 'lib/net10.0/MELT.Serilog.AspNetCore.dll'
         } }
+    @{ Name = 'Consumer.Core.Net11'; Framework = 'net11.0'; Packages = @{
+            'MELT' = 'lib/netstandard2.0/MELT.dll'
+        } }
 )
 
 foreach ($consumer in $consumers) {

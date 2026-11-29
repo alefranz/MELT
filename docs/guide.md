@@ -23,12 +23,6 @@ v2](MIGRATION-v2.md).
     <PackageReference Include="MELT" Version="2.0.0" />
     ```
 
-    > Note: MELT v2 requires `Microsoft.Extensions.Logging` 10.0.0 or later. If your project pins `Microsoft.Extensions.Logging.Abstractions` separately, include a matching or newer `Microsoft.Extensions.Logging` reference in the test project:
-    >
-    > ```xml
-    > <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
-    > ```
-
 - Get a test logger factory
 
     ```csharp
