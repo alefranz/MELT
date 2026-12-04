@@ -21,6 +21,8 @@ _Testing Library for Microsoft Extensions Logging._
 MELT is a free, open-source, testing library for the .NET Standard _Microsoft Extensions Logging_ library.
 It is a solution to easily test logs.
 
+> For activities (OpenTelemetry spans) and metric measurements on .NET 10 or later, see [SMALT](https://github.com/alefranz/SMALT), a companion testing library inspired by MELT.
+
 It is a repackaging with a sweetened API and some omissions of [Microsoft.Extensions.Logging.Testing](https://github.com/aspnet/Extensions/tree/master/src/Logging/Logging.Testing), a library used internally in [ASP.NET Core](https://github.com/aspnet/AspNetCore) for testing the logging, given that [there is currently no plan to offer an official package for it](https://github.com/aspnet/Extensions/issues/672#issuecomment-532850535).
 
 It is licensed under [Apache License 2.0](https://github.com/alefranz/MELT/blob/main/LICENSE).
