@@ -35,3 +35,4 @@ nav:
   - Guide: guide.md
   - Migrate to v2: MIGRATION-v2.md
   - v2 release notes: RELEASE-NOTES-v2.md
+  - SMALT for spans and metrics: https://github.com/alefranz/SMALT

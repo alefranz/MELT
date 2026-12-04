@@ -10,6 +10,10 @@ MELT is a testing library for applications and libraries that use
 Start with the [quickstart](guide.md#quickstart), then use the sections on
 ASP.NET Core, Serilog, or NLog when they apply to your test suite.
 
+> For activities (OpenTelemetry spans) and metric measurements on .NET 10 or
+> later, see [SMALT](https://github.com/alefranz/SMALT), a companion testing
+> library inspired by MELT.
+
 ## Version 2
 
 MELT v2 requires `Microsoft.Extensions.Logging` 10.0.0 or later (`MELT.Serilog`
